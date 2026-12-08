@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
+
+- Tested up to WordPress 7.2, checked against 7.2-RC6 (Plugin Check and the integration check).
 
 - Renamed to Zirkel Image Focus, slug and text domain `zirkel-image-focus`, after the WordPress.org review asked for a name further from other focal point plugins. The main file is now `zirkel-image-focus.php`, so a site that updates has to activate the plugin again. The WP-CLI command is `wp zirkel-image-focus import`. Stored data, meta keys, hooks, constants and `auto_focal_point_get_position()` keep their names, so existing points stay as they are.
 - The WordPress.org zip leaves out the `.po` and `.mo` files, since translate.wordpress.org delivers them; the Composer install still ships them.
