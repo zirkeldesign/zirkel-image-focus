@@ -4,7 +4,7 @@ Tags: focal point, thumbnails, crop, images, object-fit
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.3.3
+Stable tag: 0.4.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,10 @@ Open an issue at https://github.com/zirkeldesign/zirkel-image-focus/issues or po
 2. One photo, two crops: without a focal point WordPress crops from the centre, with one the subject stays in frame, in generated image sizes and in CSS object-fit alike.
 
 == Changelog ==
+
+= 0.4.0 =
+* Changed: The plugin is now called Zirkel Image Focus. Sites that update from an earlier version have to activate it again; focal points already set are kept.
+* Changed: Translations come from translate.wordpress.org.
 
 = 0.3.3 =
 * Improved: A focal point saved in the media library shows in the open block editor at once, without reloading the page.
