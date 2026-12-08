@@ -59,7 +59,7 @@ Good enough as a starting point, not a face or object recognition. It looks for 
 
 = Can my theme read the focal point? =
 
-Yes. `auto_focal_point_get_position( $attachment_id )` returns `[ x, y ]` as fractions from the top left (`[ 0.5, 0.5 ]` is the centre), or `null` when no point is set.
+Yes. `zirkel_image_focus_get_position( $attachment_id )` returns `[ x, y ]` as fractions from the top left (`[ 0.5, 0.5 ]` is the centre), or `null` when no point is set.
 
 = Where do I report a security issue? =
 

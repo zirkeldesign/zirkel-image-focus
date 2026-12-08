@@ -269,7 +269,8 @@ if (class_exists('\Elementor\Plugin')) {
 }
 
 $stored = FocalPointStore::get($id);
-$check('auto_focal_point_get_position() returns the stored point', $stored !== null && auto_focal_point_get_position($id) === [$stored->x, $stored->y]);
+$check('zirkel_image_focus_get_position() returns the stored point', $stored !== null && zirkel_image_focus_get_position($id) === [$stored->x, $stored->y]);
+$check('auto_focal_point_get_position() still works as an alias', $stored !== null && auto_focal_point_get_position($id) === [$stored->x, $stored->y]);
 
 echo 'Regeneration by others'.PHP_EOL;
 $plainId = $upload('plain.jpg');
