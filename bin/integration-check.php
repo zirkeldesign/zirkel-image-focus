@@ -84,6 +84,11 @@ $check('upload without a point crops from the centre (centre pixel is the seam, 
 
 $fields = apply_filters('attachment_fields_to_edit', [], get_post($id));
 $check('media modal shows the focal point field', isset($fields['afp_focal_point']) && str_contains((string) $fields['afp_focal_point']['html'], 'afp-picker'));
+$check('no detector module: button carries no detector', str_contains((string) $fields['afp_focal_point']['html'], 'data-detector=""'));
+add_filter('zirkel_image_focus_detector_module', fn () => 'https://example.org/detect.js');
+$withDetector = (string) FocalPointField::edit([], get_post($id))['afp_focal_point']['html'];
+remove_all_filters('zirkel_image_focus_detector_module');
+$check('detector module: button carries its URL and a large source', str_contains($withDetector, 'data-detector="https://example.org/detect.js"') && (bool) preg_match('/data-source="[^"]+\\.(jpe?g|png)"/', $withDetector));
 $check('compat markup renders without errors', str_contains(get_compat_media_markup($id)['item'] ?? '', 'afp-picker'));
 
 touch($thumbnailPath($id).'.webp');

@@ -350,7 +350,26 @@
 		return total > 0 ? { x: sx / total / w, y: sy / total / h } : null;
 	};
 
-	document.addEventListener('click', (event) => {
+	// The add-on's module, loaded once on the first click; null when it fails or finds nothing.
+	const modules = new Map();
+	const detectWithModule = async (url, source) => {
+		try {
+			if (!modules.has(url)) {
+				modules.set(url, import(url));
+			}
+
+			const image = new Image();
+			image.crossOrigin = 'anonymous';
+			image.src = source;
+			await image.decode();
+
+			return await (await modules.get(url)).detect(image);
+		} catch {
+			return null;
+		}
+	};
+
+	document.addEventListener('click', async (event) => {
 		const button = event.target.closest?.('.afp-picker__detect');
 		const picker = button?.closest('.afp-picker');
 		const image = picker?.querySelector('.afp-picker__frame img');
@@ -363,24 +382,28 @@
 
 		let point = null;
 
-		if (!image.naturalWidth) {
-			setStatus(picker, button.dataset.failed);
-
-			return;
+		if (button.dataset.detector && button.dataset.source) {
+			button.disabled = true;
+			button.setAttribute('aria-busy', 'true');
+			point = await detectWithModule(button.dataset.detector, button.dataset.source);
+			button.disabled = false;
+			button.removeAttribute('aria-busy');
 		}
 
-		try {
-			const w = 160;
-			const h = Math.max(1, Math.round((w * image.naturalHeight) / image.naturalWidth));
-			const canvas = document.createElement('canvas');
-			canvas.width = w;
-			canvas.height = h;
+		if (!point && image.naturalWidth) {
+			try {
+				const w = 160;
+				const h = Math.max(1, Math.round((w * image.naturalHeight) / image.naturalWidth));
+				const canvas = document.createElement('canvas');
+				canvas.width = w;
+				canvas.height = h;
 
-			const context = canvas.getContext('2d', { willReadFrequently: true });
-			context.drawImage(image, 0, 0, w, h);
-			point = detect(context.getImageData(0, 0, w, h).data, w, h);
-		} catch {
-			// An image from another host taints the canvas; reading it throws.
+				const context = canvas.getContext('2d', { willReadFrequently: true });
+				context.drawImage(image, 0, 0, w, h);
+				point = detect(context.getImageData(0, 0, w, h).data, w, h);
+			} catch {
+				// An image from another host taints the canvas; reading it throws.
+			}
 		}
 
 		if (!point) {

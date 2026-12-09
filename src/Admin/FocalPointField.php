@@ -63,9 +63,14 @@ final class FocalPointField
             esc_attr((string) round($shown->y * 100, 2)),
         );
 
+        // An add-on can hand in an ES module with `detect(image)`; it runs on a larger copy and falls back to the built-in detection.
+        $detector = (string) apply_filters('zirkel_image_focus_detector_module', '');
+
         $detect = $preview === false ? '' : sprintf(
-            '<button type="button" class="button afp-picker__detect" data-failed="%s">%s</button>',
+            '<button type="button" class="button afp-picker__detect" data-failed="%s" data-detector="%s" data-source="%s">%s</button>',
             esc_attr__('No focal point could be detected in this image.', 'zirkel-image-focus'),
+            esc_url($detector),
+            $detector === '' ? '' : esc_url((string) wp_get_attachment_image_url($post->ID, 'large')),
             esc_html__('Detect automatically', 'zirkel-image-focus'),
         );
 
