@@ -17,6 +17,7 @@ if (! function_exists('zirkel_image_focus_get_position')) {
      *
      * @return array{0: float, 1: float}|null
      */
+    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- prefixed with the plugin slug; Plugin Check infers auto_focal_point from the constants and hooks kept from before the rename.
     function zirkel_image_focus_get_position(int $attachmentId): ?array
     {
         $point = FocalPointStore::get($attachmentId);
