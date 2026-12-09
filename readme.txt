@@ -4,7 +4,7 @@ Tags: focal point, thumbnails, crop, images, object-fit
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,7 +59,7 @@ Good enough as a starting point, not a face or object recognition. It looks for 
 
 = Can my theme read the focal point? =
 
-Yes. `auto_focal_point_get_position( $attachment_id )` returns `[ x, y ]` as fractions from the top left (`[ 0.5, 0.5 ]` is the centre), or `null` when no point is set.
+Yes. `zirkel_image_focus_get_position( $attachment_id )` returns `[ x, y ]` as fractions from the top left (`[ 0.5, 0.5 ]` is the centre), or `null` when no point is set.
 
 = Where do I report a security issue? =
 
@@ -75,6 +75,9 @@ Open an issue at https://github.com/zirkeldesign/zirkel-image-focus/issues or po
 2. One photo, two crops: without a focal point WordPress crops from the centre, with one the subject stays in frame, in generated image sizes and in CSS object-fit alike.
 
 == Changelog ==
+
+= 0.4.1 =
+* Changed: The function for themes is now called zirkel_image_focus_get_position(). The old name auto_focal_point_get_position() keeps working.
 
 = 0.4.0 =
 * Changed: The plugin is now called Zirkel Image Focus. Sites that update from an earlier version have to activate it again; focal points already set are kept.

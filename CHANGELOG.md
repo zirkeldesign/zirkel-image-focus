@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- `zirkel_image_focus_get_position()` is the public function now, matching the slug. `auto_focal_point_get_position()` stays as an alias that calls it, so existing themes keep working.
+
 ## 0.4.0
 
 - Tested up to WordPress 7.2, checked against 7.2-RC6 (Plugin Check and the integration check).
