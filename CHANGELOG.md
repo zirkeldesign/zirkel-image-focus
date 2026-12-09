@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New filter `zirkel_image_focus_detector_module`: an add-on can hand in an ES module whose `detect(image)` runs first on "Detect automatically", on the image's `large` size. The button is disabled and `aria-busy` while it loads; on `null` or an error the built-in detection runs on the preview as before.
+
 ## 0.4.1
 
 - `zirkel_image_focus_get_position()` is the public function now, matching the slug. `auto_focal_point_get_position()` stays as an alias that calls it, so existing themes keep working.

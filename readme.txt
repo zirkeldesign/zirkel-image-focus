@@ -61,6 +61,10 @@ Good enough as a starting point, not a face or object recognition. It looks for 
 
 Yes. `zirkel_image_focus_get_position( $attachment_id )` returns `[ x, y ]` as fractions from the top left (`[ 0.5, 0.5 ]` is the centre), or `null` when no point is set.
 
+= Can another plugin replace the detection? =
+
+Yes. Return the URL of an ES module from the filter `zirkel_image_focus_detector_module`. On "Detect automatically" the picker imports it and calls its exported `detect( image )` with the large size of the image; it returns `{ x, y }` as fractions or `null`. When it returns `null` or fails, the built-in detection runs.
+
 = Where do I report a security issue? =
 
 Please report security issues privately at https://github.com/zirkeldesign/zirkel-image-focus/security/advisories/new, not in the public forum.
