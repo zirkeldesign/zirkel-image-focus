@@ -17,6 +17,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # Nothing here pushes with git; keep the write token out of .git/config while third-party code runs.
+          persist-credentials: false
 
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
@@ -29,13 +32,18 @@ jobs:
 
       - name: Ensure wp-cli is present
         # setup-php only warns when the wp-cli install fails. See tests.yml.
+        env:
+          WP_CLI_VERSION: 3.0.1
+          WP_CLI_SHA512: 1483f4d6e463633adf961044b8dee3d231e74a5b44351cc37705ae42d48314262bd8f026218347211fab8b515d270f678d9665b97359de90c050403c70b6b66d
         run: |
           if command -v wp >/dev/null 2>&1; then
             echo "wp-cli present: $(wp --version --allow-root)"
             exit 0
           fi
           echo "::warning::setup-php did not provide wp-cli; installing the phar directly."
-          curl -fsSL -o /tmp/wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+          # A fixed release checked against its published SHA-512, so the build never runs an unverified phar.
+          curl -fsSL -o /tmp/wp-cli.phar "https://github.com/wp-cli/wp-cli/releases/download/v${WP_CLI_VERSION}/wp-cli-${WP_CLI_VERSION}.phar"
+          echo "${WP_CLI_SHA512}  /tmp/wp-cli.phar" | sha512sum -c -
           chmod +x /tmp/wp-cli.phar
           sudo mv /tmp/wp-cli.phar /usr/local/bin/wp
           wp --version --allow-root
@@ -45,15 +53,18 @@ jobs:
       - name: Install wp-cli dist-archive
         # Mirrors tests.yml, where each of these lines fixed a real CI failure:
         # no Composer auth (setup-php's token is rejected), HTTPS instead of SSH
-        # clones, no version pin so Composer picks the tag that fits the
-        # installed wp-cli, and retries for the 10s clone timeout.
+        # clones, and retries for the 10s clone timeout. Unlike tests.yml the
+        # version is pinned: unpinned, Composer installed dev-main into the
+        # release build. 3.2.3 needs wp-cli 3, which setup-php and the fallback
+        # above both provide.
         env:
           COMPOSER_AUTH: '{}'
+          DIST_ARCHIVE_VERSION: 3.2.3
         run: |
           composer global config --no-plugins --unset github-oauth.github.com 2>/dev/null || true
           composer global config --no-plugins github-protocols https 2>/dev/null || true
           for attempt in 1 2 3; do
-            if wp package install wp-cli/dist-archive-command --allow-root; then
+            if wp package install "wp-cli/dist-archive-command:${DIST_ARCHIVE_VERSION}" --allow-root; then
               exit 0
             fi
             echo "::warning::dist-archive install failed (attempt ${attempt}/3); retrying in $((attempt * 10))s."
@@ -117,4 +128,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ZIP: ${{ steps.build.outputs.zip }}
-        run: gh release upload "${{ github.event.release.tag_name }}" "$ZIP" --clobber
+          TAG: ${{ github.event.release.tag_name }}
+        # gh reads the repository from GITHUB_REPOSITORY, not from git, so it needs no persisted credentials.
+        run: gh release upload "$TAG" "$ZIP" --clobber
