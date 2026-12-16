@@ -20,6 +20,11 @@ final class Plugin
     {
         add_action('init', [FocalPointStore::class, 'register']);
 
+        // The browser resizer cannot apply the focal point hooks used by the server editor.
+        add_filter('wp_client_side_media_processing_enabled', static function (bool $enabled): bool {
+            return $enabled && ! apply_filters('zirkel_image_focus_force_server_media_processing', true);
+        });
+
         FocalPointField::register();
         CropHooks::register();
         CacheBust::register();

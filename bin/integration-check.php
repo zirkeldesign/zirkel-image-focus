@@ -78,6 +78,32 @@ $rest = static function (int $id, array $meta): WP_REST_Response {
     return rest_ensure_response(rest_do_request($request));
 };
 
+if (function_exists('wp_is_client_side_media_processing_enabled')) {
+    echo 'WordPress client-side media processing'.PHP_EOL;
+    $wasHttps = $_SERVER['HTTPS'] ?? null;
+    $previousServer = $GLOBALS['wp_rest_server'] ?? null;
+    $route = '/wp/v2/media/(?P<id>[\\d]+)/sideload';
+    $_SERVER['HTTPS'] = 'on';
+
+    $GLOBALS['wp_rest_server'] = null;
+    $check('core uses server-side processing on HTTPS by default', ! wp_is_client_side_media_processing_enabled());
+    $check('the client-side sideload route is disabled', ! isset(rest_get_server()->get_routes()[$route]));
+    $check('the sideload endpoint is not callable', rest_do_request(new WP_REST_Request('POST', '/wp/v2/media/1/sideload'))->get_status() === 404);
+
+    add_filter('zirkel_image_focus_force_server_media_processing', '__return_false');
+    $GLOBALS['wp_rest_server'] = null;
+    $check('opt-out permits default WordPress browser processing', wp_is_client_side_media_processing_enabled());
+    $check('opt-out restores the sideload route', isset(rest_get_server()->get_routes()[$route]));
+    remove_filter('zirkel_image_focus_force_server_media_processing', '__return_false');
+
+    $GLOBALS['wp_rest_server'] = $previousServer;
+    if ($wasHttps === null) {
+        unset($_SERVER['HTTPS']);
+    } else {
+        $_SERVER['HTTPS'] = $wasHttps;
+    }
+}
+
 echo 'Crop on upload and recrop from the media field'.PHP_EOL;
 $id = $upload('split.jpg');
 $check('upload without a point crops from the centre (centre pixel is the seam, either side)', in_array($thumbnailSide($id), ['red', 'blue'], true));

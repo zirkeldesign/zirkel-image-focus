@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Keep WordPress 7.1 image resizing on the server so hard crops respect focal points. Sites can opt into the browser resizer if they prefer.
+
 ## 0.4.1
 
 - `zirkel_image_focus_get_position()` is the public function now, matching the slug. `auto_focal_point_get_position()` stays as an alias that calls it, so existing themes keep working.
