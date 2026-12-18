@@ -39,6 +39,12 @@ WordPress crops thumbnails from the centre of an image, and themes cut images to
 
 == Frequently Asked Questions ==
 
+= Why does WordPress process uploads on the server? =
+
+WordPress 7.1 can create image sizes in the browser, where the plugin cannot apply focal points. While Zirkel Image Focus is active it keeps WordPress media processing on the server, so hard crops still follow the point. Browser-only conversion for formats your server cannot handle, such as some HEIC uploads, is not available. WordPress also no longer adds the editor isolation headers used by the browser resizer.
+
+If you prefer WordPress's default behavior, add `add_filter( 'zirkel_image_focus_force_server_media_processing', '__return_false' );` in a site plugin. Sizes generated in the browser can then miss the focal point.
+
 = Does it change my existing thumbnails? =
 
 Only when they are generated again. Run `wp media regenerate` or a thumbnail regeneration plugin after setting or importing focal points.
