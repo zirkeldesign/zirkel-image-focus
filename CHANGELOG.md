@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.2
 
 - Keep WordPress 7.1 image resizing on the server so hard crops respect focal points. Sites can opt into the browser resizer if they prefer.
 
