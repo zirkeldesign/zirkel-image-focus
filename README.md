@@ -1,6 +1,12 @@
+![Zirkel Image Focus](.wordpress-org/banner-1544x500.png)
+
 # Zirkel Image Focus
 
 WordPress plugin that stores one focal point per image and uses it wherever the image is cropped: in hard-cropped thumbnails when they are generated, and as an inline `object-position` for `object-fit: cover`. No frontend JavaScript. Meant to replace Theia Smart Thumbnails on our sites, and to be published on wordpress.org.
+
+![One photo, two crops: without a focal point WordPress crops from the centre, with one the subject stays in frame](.wordpress-org/screenshot-2.png)
+
+On WordPress.org: [wordpress.org/plugins/zirkel-image-focus](https://wordpress.org/plugins/zirkel-image-focus/), with all screenshots.
 
 ## Use
 
