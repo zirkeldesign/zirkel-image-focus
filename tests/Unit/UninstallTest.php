@@ -43,3 +43,17 @@ it('removes the focal points when the site asked for it', function (): void {
         'post:_auto_focal_point_lock:all',
     ])->and($GLOBALS['__afp_options'])->toBe([]);
 });
+
+it('follows the choice of each site on a network', function (): void {
+    $GLOBALS['__afp_sites'] = [1, 2];
+    $GLOBALS['__afp_site_options'] = [1 => [UninstallSetting::OPTION => '1'], 2 => [UninstallSetting::OPTION => '0']];
+
+    afp_run_uninstall();
+
+    expect($GLOBALS['__afp_site_options'])->toBe([1 => [], 2 => []])
+        ->and($GLOBALS['__afp_deleted_meta'])->toBe([
+            '1:post:_auto_focal_point:all',
+            '1:post:_auto_focal_point_rev:all',
+            '1:post:_auto_focal_point_lock:all',
+        ]);
+});

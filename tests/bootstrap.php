@@ -32,11 +32,46 @@ if (! function_exists('delete_option')) {
     }
 }
 
+if (! function_exists('is_multisite')) {
+    function is_multisite(): bool
+    {
+        return isset($GLOBALS['__afp_sites']);
+    }
+}
+
+if (! function_exists('get_sites')) {
+    /** Test stub. Site ids come from $GLOBALS['__afp_sites']; each site's options sit in $GLOBALS['__afp_site_options']. */
+    function get_sites(array $args = []): array
+    {
+        return $GLOBALS['__afp_sites'] ?? [];
+    }
+}
+
+if (! function_exists('switch_to_blog')) {
+    function switch_to_blog(int $site): bool
+    {
+        $GLOBALS['__afp_current_site'] = $site;
+        $GLOBALS['__afp_options'] = $GLOBALS['__afp_site_options'][$site] ?? [];
+
+        return true;
+    }
+}
+
+if (! function_exists('restore_current_blog')) {
+    function restore_current_blog(): bool
+    {
+        $GLOBALS['__afp_site_options'][$GLOBALS['__afp_current_site']] = $GLOBALS['__afp_options'];
+        $GLOBALS['__afp_current_site'] = 0;
+
+        return true;
+    }
+}
+
 if (! function_exists('delete_metadata')) {
     /** Test stub. Records "type:key" of each delete-all call. */
     function delete_metadata(string $type, int $objectId, string $key, mixed $value = '', bool $deleteAll = false): bool
     {
-        $GLOBALS['__afp_deleted_meta'][] = $type.':'.$key.($deleteAll ? ':all' : '');
+        $GLOBALS['__afp_deleted_meta'][] = (isset($GLOBALS['__afp_sites']) ? ($GLOBALS['__afp_current_site'] ?? 0).':' : '').$type.':'.$key.($deleteAll ? ':all' : '');
 
         return true;
     }
@@ -46,6 +81,7 @@ function afp_reset_meta(): void
 {
     $GLOBALS['__afp_options'] = [];
     $GLOBALS['__afp_deleted_meta'] = [];
+    unset($GLOBALS['__afp_sites'], $GLOBALS['__afp_site_options'], $GLOBALS['__afp_current_site']);
     $GLOBALS['__afp_meta'] = [];
     $GLOBALS['__afp_files'] = [];
     $GLOBALS['__afp_attachment_meta'] = [];

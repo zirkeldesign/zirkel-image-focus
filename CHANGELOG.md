@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Deleting the plugin keeps the `_auto_focal_point`, `_auto_focal_point_rev` and `_auto_focal_point_lock` meta unless the new option `zirkel_image_focus_delete_data` (a checkbox on Settings > Media, stored as "1"/"0", off by default) is on. Before, uninstall always deleted them, including points set by hand.
+- Deleting the plugin keeps the `_auto_focal_point`, `_auto_focal_point_rev` and `_auto_focal_point_lock` meta unless the new option `zirkel_image_focus_delete_data` (a checkbox on Settings > Media, stored as "1"/"0", off by default) is on. On a network uninstall now visits every site and follows each site's own checkbox. Before, it always deleted them, including points set by hand, and only on the main site.
 
 ## 0.4.2
 
