@@ -4,7 +4,7 @@ Tags: focal point, thumbnails, crop, images, object-fit
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.4.2
+Stable tag: 0.5.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,10 @@ Open an issue at https://github.com/zirkeldesign/zirkel-image-focus/issues or po
 2. One photo, two crops: without a focal point WordPress crops from the centre, with one the subject stays in frame, in generated image sizes and in CSS object-fit alike.
 
 == Changelog ==
+
+= 0.5.0 =
+* Changed: Deleting the plugin keeps the focal points, so they are back when you install it again. To remove them as well, tick "Remove all focal points when the plugin is deleted" under Settings > Media.
+* Fixed: On a multisite network, deleting the plugin follows each site's own setting instead of acting on the main site only.
 
 = 0.4.2 =
 * Fixed: In WordPress 7.1 hard crops follow the focal point again. While the plugin is active, WordPress creates image sizes on the server instead of in the browser. The filter zirkel_image_focus_force_server_media_processing turns this off.
