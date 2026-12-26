@@ -67,6 +67,10 @@ Good enough as a starting point, not a face or object recognition. It looks for 
 
 Yes. `zirkel_image_focus_get_position( $attachment_id )` returns `[ x, y ]` as fractions from the top left (`[ 0.5, 0.5 ]` is the centre), or `null` when no point is set.
 
+= What happens to the focal points when I delete the plugin? =
+
+They stay on the images, so they are back when you install the plugin again. To remove them as well, tick "Remove all focal points when the plugin is deleted" under Settings > Media before you delete the plugin. Thumbnails that were already cropped stay as they are either way.
+
 = Where do I report a security issue? =
 
 Please report security issues privately at https://github.com/zirkeldesign/zirkel-image-focus/security/advisories/new, not in the public forum.

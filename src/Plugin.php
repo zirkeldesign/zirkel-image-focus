@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ZirkelDesign\AutoFocalPoint;
 
 use ZirkelDesign\AutoFocalPoint\Admin\FocalPointField;
+use ZirkelDesign\AutoFocalPoint\Admin\UninstallSetting;
 use ZirkelDesign\AutoFocalPoint\Cli\ImportCommand;
 use ZirkelDesign\AutoFocalPoint\Crop\CacheBust;
 use ZirkelDesign\AutoFocalPoint\Crop\CropHooks;
@@ -26,6 +27,7 @@ final class Plugin
         });
 
         FocalPointField::register();
+        UninstallSetting::register();
         CropHooks::register();
         CacheBust::register();
         Recrop::register();

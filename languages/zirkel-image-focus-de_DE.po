@@ -79,3 +79,15 @@ msgstr "Klicke auf den Teil des Bildes, der im Ausschnitt bleiben muss, zieh den
 #: src/Admin/FocalPointField.php:178
 msgid "The focal point could not be saved. It will be saved with \"Update\"."
 msgstr "Der Fokuspunkt konnte nicht gespeichert werden. Er wird mit „Aktualisieren“ gespeichert."
+
+#: src/Admin/UninstallSetting.php
+msgid "Remove all focal points when the plugin is deleted"
+msgstr "Beim Löschen des Plugins alle Fokuspunkte entfernen"
+
+#: src/Admin/UninstallSetting.php
+msgid "Off by default: the focal points stay on the images, so they are back when the plugin is installed again."
+msgstr "Standardmäßig aus: Die Fokuspunkte bleiben an den Bildern und sind nach einer Neuinstallation wieder da."
+
+#: src/Admin/UninstallSetting.php
+msgid "Image Focus"
+msgstr "Image Focus"
